@@ -1,3 +1,4 @@
+
 package com.kasspbekasi.app;
 
 import android.app.Activity;
@@ -16,6 +17,7 @@ import android.net.Uri;
 
 public class MainActivity extends Activity {
     private static final String APP_URL = "https://script.google.com/macros/s/AKfycbxf9UTfVw8xIqwszpE_0UFtg22YBrLZRgaV-EWfSaaAQxCVOdxBGhOAjhHLAsFjJ_LbTA/exec";
+
     private WebView webView;
     private ProgressBar progressBar;
 
@@ -27,30 +29,62 @@ public class MainActivity extends Activity {
         root.setBackgroundColor(Color.WHITE);
 
         webView = new WebView(this);
-        progressBar = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
+        webView.setBackgroundColor(Color.WHITE);
+        webView.setHorizontalScrollBarEnabled(false);
+        webView.setVerticalScrollBarEnabled(true);
+        webView.setOverScrollMode(View.OVER_SCROLL_NEVER);
+
+        progressBar = new ProgressBar(
+                this, null,
+                android.R.attr.progressBarStyleHorizontal
+        );
         progressBar.setMax(100);
-        progressBar.setProgressTintList(android.content.res.ColorStateList.valueOf(Color.rgb(11, 87, 208)));
+        progressBar.setProgressTintList(
+                android.content.res.ColorStateList.valueOf(
+                        Color.rgb(11, 87, 208)
+                )
+        );
 
         root.addView(webView, new FrameLayout.LayoutParams(
                 FrameLayout.LayoutParams.MATCH_PARENT,
-                FrameLayout.LayoutParams.MATCH_PARENT));
+                FrameLayout.LayoutParams.MATCH_PARENT
+        ));
 
-        FrameLayout.LayoutParams progressParams = new FrameLayout.LayoutParams(
-                FrameLayout.LayoutParams.MATCH_PARENT, 8);
+        FrameLayout.LayoutParams progressParams =
+                new FrameLayout.LayoutParams(
+                        FrameLayout.LayoutParams.MATCH_PARENT,
+                        8
+                );
         progressParams.gravity = android.view.Gravity.TOP;
         root.addView(progressBar, progressParams);
+
         setContentView(root);
 
         WebSettings settings = webView.getSettings();
+
+        // Pengaturan agar halaman mengikuti ukuran layar HP
         settings.setJavaScriptEnabled(true);
         settings.setDomStorageEnabled(true);
         settings.setDatabaseEnabled(true);
+
+        settings.setUseWideViewPort(true);
+        settings.setLoadWithOverviewMode(false);
+
+        // Mencegah tampilan dipaksa menjadi terlalu kecil/besar
+        settings.setSupportZoom(false);
+        settings.setBuiltInZoomControls(false);
+        settings.setDisplayZoomControls(false);
+        settings.setTextZoom(100);
+
+        // Pengaturan tampilan dan konten
         settings.setLoadsImagesAutomatically(true);
         settings.setJavaScriptCanOpenWindowsAutomatically(true);
         settings.setSupportMultipleWindows(false);
         settings.setAllowFileAccess(false);
         settings.setAllowContentAccess(true);
-        settings.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
+        settings.setMixedContentMode(
+                WebSettings.MIXED_CONTENT_NEVER_ALLOW
+        );
 
         CookieManager cookies = CookieManager.getInstance();
         cookies.setAcceptCookie(true);
@@ -60,16 +94,23 @@ public class MainActivity extends Activity {
             @Override
             public void onProgressChanged(WebView view, int newProgress) {
                 progressBar.setProgress(newProgress);
-                progressBar.setVisibility(newProgress >= 100 ? View.GONE : View.VISIBLE);
+                progressBar.setVisibility(
+                        newProgress >= 100 ? View.GONE : View.VISIBLE
+                );
             }
         });
 
         webView.setWebViewClient(new WebViewClient() {
             @Override
-            public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
+            public boolean shouldOverrideUrlLoading(
+                    WebView view,
+                    WebResourceRequest request
+            ) {
                 Uri uri = request.getUrl();
                 String scheme = uri.getScheme();
-                return !("https".equalsIgnoreCase(scheme) || "http".equalsIgnoreCase(scheme));
+
+                return !("https".equalsIgnoreCase(scheme)
+                        || "http".equalsIgnoreCase(scheme));
             }
         });
 
@@ -91,7 +132,9 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onSaveInstanceState(Bundle outState) {
-        if (webView != null) webView.saveState(outState);
+        if (webView != null) {
+            webView.saveState(outState);
+        }
         super.onSaveInstanceState(outState);
     }
 
