@@ -95,7 +95,7 @@ public class MainActivity extends Activity {
         settings.setDatabaseEnabled(true);
 
         settings.setUseWideViewPort(true);
-        settings.setLoadWithOverviewMode(false);
+        settings.setLoadWithOverviewMode(true);
 
         settings.setSupportZoom(false);
         settings.setBuiltInZoomControls(false);
