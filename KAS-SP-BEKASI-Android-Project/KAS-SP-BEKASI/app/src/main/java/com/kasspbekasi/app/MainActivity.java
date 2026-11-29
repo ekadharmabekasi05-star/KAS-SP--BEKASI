@@ -1,6 +1,6 @@
 
 package com.kasspbekasi.app;
-import android.widget.Toast;
+
 import android.app.Activity;
 import android.os.Bundle;
 import android.webkit.CookieManager;
@@ -16,6 +16,7 @@ import android.widget.ProgressBar;
 import android.net.Uri;
 
 public class MainActivity extends Activity {
+
     private static final String APP_URL = "https://script.google.com/macros/s/AKfycbxf9UTfVw8xIqwszpE_0UFtg22YBrLZRgaV-EWfSaaAQxCVOdxBGhOAjhHLAsFjJ_LbTA/exec";
 
     private WebView webView;
@@ -38,6 +39,7 @@ public class MainActivity extends Activity {
                 this, null,
                 android.R.attr.progressBarStyleHorizontal
         );
+
         progressBar.setMax(100);
         progressBar.setProgressTintList(
                 android.content.res.ColorStateList.valueOf(
@@ -55,32 +57,39 @@ public class MainActivity extends Activity {
                         FrameLayout.LayoutParams.MATCH_PARENT,
                         8
                 );
+
         progressParams.gravity = android.view.Gravity.TOP;
         root.addView(progressBar, progressParams);
 
         setContentView(root);
-root.post(new Runnable() {
-    @Override
-    public void run() {
-        int screenHeight =
-                getResources().getDisplayMetrics().heightPixels;
 
-        int rootHeight = root.getHeight();
-        int webViewHeight = webView.getHeight();
+        // PEMERIKSAAN UKURAN LAYAR
+        root.post(new Runnable() {
+            @Override
+            public void run() {
 
-        String hasil =
-                "TINGGI LAYAR: " + screenHeight + " px\n" +
-                "TINGGI ROOT: " + rootHeight + " px\n" +
-                "TINGGI WEBVIEW: " + webViewHeight + " px";
+                int screenHeight =
+                        getResources().getDisplayMetrics().heightPixels;
 
-        new android.app.AlertDialog.Builder(MainActivity.this)
-        .setTitle("HASIL UKURAN LAYAR")
-        .setMessage(hasil)
-        .setPositiveButton("OK", null)
-        .show();
+                int rootHeight = root.getHeight();
+                int webViewHeight = webView.getHeight();
+
+                String hasil =
+                        "TINGGI LAYAR: " + screenHeight + " px\n" +
+                        "TINGGI ROOT: " + rootHeight + " px\n" +
+                        "TINGGI WEBVIEW: " + webViewHeight + " px";
+
+                new android.app.AlertDialog.Builder(MainActivity.this)
+                        .setTitle("HASIL UKURAN LAYAR")
+                        .setMessage(hasil)
+                        .setPositiveButton("OK", null)
+                        .show();
+            }
+        });
+
+        // PENGATURAN WEBVIEW
         WebSettings settings = webView.getSettings();
 
-        // Pengaturan agar halaman mengikuti ukuran layar HP
         settings.setJavaScriptEnabled(true);
         settings.setDomStorageEnabled(true);
         settings.setDatabaseEnabled(true);
@@ -88,18 +97,17 @@ root.post(new Runnable() {
         settings.setUseWideViewPort(true);
         settings.setLoadWithOverviewMode(false);
 
-        // Mencegah tampilan dipaksa menjadi terlalu kecil/besar
         settings.setSupportZoom(false);
         settings.setBuiltInZoomControls(false);
         settings.setDisplayZoomControls(false);
         settings.setTextZoom(100);
 
-        // Pengaturan tampilan dan konten
         settings.setLoadsImagesAutomatically(true);
         settings.setJavaScriptCanOpenWindowsAutomatically(true);
         settings.setSupportMultipleWindows(false);
         settings.setAllowFileAccess(false);
         settings.setAllowContentAccess(true);
+
         settings.setMixedContentMode(
                 WebSettings.MIXED_CONTENT_NEVER_ALLOW
         );
