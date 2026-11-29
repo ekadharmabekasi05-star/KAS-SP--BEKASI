@@ -1,6 +1,6 @@
 
 package com.kasspbekasi.app;
-
+import android.widget.Toast;
 import android.app.Activity;
 import android.os.Bundle;
 import android.webkit.CookieManager;
@@ -59,7 +59,27 @@ public class MainActivity extends Activity {
         root.addView(progressBar, progressParams);
 
         setContentView(root);
+root.post(new Runnable() {
+    @Override
+    public void run() {
+        int screenHeight =
+                getResources().getDisplayMetrics().heightPixels;
 
+        int rootHeight = root.getHeight();
+        int webViewHeight = webView.getHeight();
+
+        String hasil =
+                "TINGGI LAYAR: " + screenHeight + " px\n" +
+                "TINGGI ROOT: " + rootHeight + " px\n" +
+                "TINGGI WEBVIEW: " + webViewHeight + " px";
+
+        Toast.makeText(
+                MainActivity.this,
+                hasil,
+                Toast.LENGTH_LONG
+        ).show();
+    }
+});
         WebSettings settings = webView.getSettings();
 
         // Pengaturan agar halaman mengikuti ukuran layar HP
