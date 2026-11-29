@@ -73,13 +73,11 @@ root.post(new Runnable() {
                 "TINGGI ROOT: " + rootHeight + " px\n" +
                 "TINGGI WEBVIEW: " + webViewHeight + " px";
 
-        Toast.makeText(
-                MainActivity.this,
-                hasil,
-                Toast.LENGTH_LONG
-        ).show();
-    }
-});
+        new android.app.AlertDialog.Builder(MainActivity.this)
+        .setTitle("HASIL UKURAN LAYAR")
+        .setMessage(hasil)
+        .setPositiveButton("OK", null)
+        .show();
         WebSettings settings = webView.getSettings();
 
         // Pengaturan agar halaman mengikuti ukuran layar HP
