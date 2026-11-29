@@ -63,29 +63,6 @@ public class MainActivity extends Activity {
 
         setContentView(root);
 
-        // PEMERIKSAAN UKURAN LAYAR
-        root.post(new Runnable() {
-            @Override
-            public void run() {
-
-                int screenHeight =
-                        getResources().getDisplayMetrics().heightPixels;
-
-                int rootHeight = root.getHeight();
-                int webViewHeight = webView.getHeight();
-
-                String hasil =
-                        "TINGGI LAYAR: " + screenHeight + " px\n" +
-                        "TINGGI ROOT: " + rootHeight + " px\n" +
-                        "TINGGI WEBVIEW: " + webViewHeight + " px";
-
-                new android.app.AlertDialog.Builder(MainActivity.this)
-                        .setTitle("HASIL UKURAN LAYAR")
-                        .setMessage(hasil)
-                        .setPositiveButton("OK", null)
-                        .show();
-            }
-        });
 
         // PENGATURAN WEBVIEW
         WebSettings settings = webView.getSettings();
@@ -95,7 +72,7 @@ public class MainActivity extends Activity {
         settings.setDatabaseEnabled(true);
 
         settings.setUseWideViewPort(true);
-        settings.setLoadWithOverviewMode(true);
+        settings.setLoadWithOverviewMode(false);
 
         settings.setSupportZoom(false);
         settings.setBuiltInZoomControls(false);
